@@ -15,6 +15,11 @@ module DecidimBarcelona
     # -- all .rb files in that directory are automatically loaded.
     config.time_zone = "Europe/Madrid"
 
+    # The app has no `config.load_defaults`, so this Rails >= 5.2 default must be
+    # enabled explicitly: Decidim::Api::SessionsController skips this callback
+    # and the app fails to boot with eager loading if it is not defined.
+    config.action_controller.default_protect_from_forgery = true
+
     # Locales
     config.i18n.available_locales = %w(ca es en)
     config.i18n.default_locale = :en

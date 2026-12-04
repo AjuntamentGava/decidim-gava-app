@@ -15,11 +15,7 @@ every 1.day, at: "4:00 am" do
 end
 
 every :sunday, at: "4:30 am" do
-  rake "decidim:delete_data_portability_files"
-end
-
-every 1.day, at: "5:00 am" do
-  rake "decidim:metrics:all"
+  rake "decidim:delete_download_your_data_files"
 end
 
 every 1.day, at: "6:00 am" do

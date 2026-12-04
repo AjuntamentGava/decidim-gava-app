@@ -1,8 +1,8 @@
 # frozen_string_literal: true
 
 Decidim.configure do |config|
-  config.application_name = Rails.application.secrets.decidim[:application_name]
-  config.mailer_sender = Rails.application.secrets.decidim[:mailer_sender]
+  config.application_name = Decidim::Env.new("DECIDIM_APPLICATION_NAME").to_s
+  config.mailer_sender = Decidim::Env.new("DECIDIM_MAILER_SENDER").to_s
   config.maximum_attachment_size = 150.megabytes
 
   # Sets the list of available locales for the whole application.
@@ -10,11 +10,11 @@ Decidim.configure do |config|
   # When an organization is created through the System area, system admins will
   # be able to choose the available languages for that organization. That list
   # of languages will be equal or a subset of the list in this file.
-  # config.available_locales = Rails.application.secrets.decidim[:available_locales].presence || [:en]
+  # config.available_locales = Decidim::Env.new("DECIDIM_AVAILABLE_LOCALES", "ca, en, es").to_array.presence || [:en]
   # Or block set it up manually and prevent ENV manipulation:
   config.available_locales = %w(ca es en)
 
-  config.default_locale = Rails.application.secrets.decidim[:default_locale].presence || :ca
+  config.default_locale = Decidim::Env.new("DECIDIM_DEFAULT_LOCALE").to_s.presence || :ca
 
   # Custom HTML Header snippets
   #
@@ -29,26 +29,25 @@ Decidim.configure do |config|
   # that an organization's administrator injects malicious scripts to spy on or
   # take over user accounts.
   #
-  config.enable_html_header_snippets = Rails.application.secrets.decidim[:enable_html_header_snippets].present?
+  config.enable_html_header_snippets = Decidim::Env.new("DECIDIM_ENABLE_HTML_HEADER_SNIPPETS").to_boolean_string.present?
 
   # Allow organizations admins to track newsletter links.
-  config.track_newsletter_links = Rails.application.secrets.decidim[:track_newsletter_links].present? unless Rails.application.secrets.decidim[:track_newsletter_links] == "auto"
+  track_newsletter_links = Decidim::Env.new("DECIDIM_TRACK_NEWSLETTER_LINKS", "auto").default_or_present_if_exists.to_s
+  config.track_newsletter_links = track_newsletter_links.present? unless track_newsletter_links == "auto"
 
-  if Rails.application.secrets.maps
-    config.maps = {
-      provider: :here,
-      api_key: Rails.application.secrets.maps[:here_api_key],
-      static: { url: "https://image.maps.hereapi.com/mia/v3/base/mc/overlay" }
-    }
-  end
+  config.maps = {
+    provider: :here,
+    api_key: ENV.fetch("GEOCODER_LOOKUP_API_KEY", nil),
+    static: { url: "https://image.maps.hereapi.com/mia/v3/base/mc/overlay" }
+  }
 
   # Max requests in a time period to prevent DoS attacks. Only applied on production.
-  config.throttling_max_requests = Rails.application.secrets.decidim[:throttling_max_requests].to_i
+  config.throttling_max_requests = Decidim::Env.new("DECIDIM_THROTTLING_MAX_REQUESTS").to_i
 
   # Time window in which the throttling is applied.
-  config.throttling_period = Rails.application.secrets.decidim[:throttling_period].to_i.minutes
+  config.throttling_period = Decidim::Env.new("DECIDIM_THROTTLING_PERIOD").to_i.minutes
 
-  config.follow_http_x_forwarded_host = Rails.application.secrets.decidim[:follow_http_x_forwarded_host].present?
+  config.follow_http_x_forwarded_host = Decidim::Env.new("DECIDIM_FOLLOW_HTTP_X_FORWARDED_HOST").to_boolean_string.present?
 
   # Configure CSP
   config.content_security_policies_extra = {
@@ -81,6 +80,6 @@ end
 
 if Decidim.module_installed? :verifications
   Decidim::Verifications.configure do |config|
-    config.document_types = Rails.application.secrets.dig(:verifications, :document_types).presence || %w(identification_number passport)
+    config.document_types = %w(identification_number passport)
   end
 end
