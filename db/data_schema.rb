@@ -1,3 +1,1 @@
-# frozen_string_literal: true
-
-DataMigrate::Data.define(version: 20_191_213_105_009)
+DataMigrate::Data.define(version: 2026_06_16_144141)
