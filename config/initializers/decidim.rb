@@ -29,11 +29,11 @@ Decidim.configure do |config|
   # that an organization's administrator injects malicious scripts to spy on or
   # take over user accounts.
   #
-  config.enable_html_header_snippets = Decidim::Env.new("DECIDIM_ENABLE_HTML_HEADER_SNIPPETS").to_boolean_string.present?
+  config.enable_html_header_snippets = Decidim::Env.new("DECIDIM_ENABLE_HTML_HEADER_SNIPPETS").present?
 
   # Allow organizations admins to track newsletter links.
   track_newsletter_links = Decidim::Env.new("DECIDIM_TRACK_NEWSLETTER_LINKS", "auto").default_or_present_if_exists.to_s
-  config.track_newsletter_links = track_newsletter_links.present? unless track_newsletter_links == "auto"
+  config.track_newsletter_links = (track_newsletter_links == "true") unless track_newsletter_links == "auto"
 
   config.maps = {
     provider: :here,
@@ -47,7 +47,7 @@ Decidim.configure do |config|
   # Time window in which the throttling is applied.
   config.throttling_period = Decidim::Env.new("DECIDIM_THROTTLING_PERIOD").to_i.minutes
 
-  config.follow_http_x_forwarded_host = Decidim::Env.new("DECIDIM_FOLLOW_HTTP_X_FORWARDED_HOST").to_boolean_string.present?
+  config.follow_http_x_forwarded_host = Decidim::Env.new("DECIDIM_FOLLOW_HTTP_X_FORWARDED_HOST").present?
 
   # Configure CSP
   config.content_security_policies_extra = {
