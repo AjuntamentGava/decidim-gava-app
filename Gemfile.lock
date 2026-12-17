@@ -47,6 +47,8 @@ GIT
     decidim-budgets (0.31.9)
       decidim-comments (= 0.31.9)
       decidim-core (= 0.31.9)
+    decidim-collaborative_texts (0.31.9)
+      decidim-core (= 0.31.9)
     decidim-comments (0.31.9)
       decidim-core (= 0.31.9)
       redcarpet (~> 3.5, >= 3.5.1)
@@ -109,6 +111,9 @@ GIT
     decidim-debates (0.31.9)
       decidim-comments (= 0.31.9)
       decidim-core (= 0.31.9)
+    decidim-demographics (0.31.9)
+      decidim-core (= 0.31.9)
+      decidim-forms (= 0.31.9)
     decidim-dev (0.31.9)
       bullet (~> 8.0.0)
       byebug (~> 11.0)
@@ -151,6 +156,10 @@ GIT
       w3c_rspec_validators (~> 0.3.0)
       webmock (~> 3.18)
       wisper-rspec (~> 1.0)
+    decidim-elections (0.31.9)
+      decidim-admin (= 0.31.9)
+      decidim-core (= 0.31.9)
+      decidim-forms (= 0.31.9)
     decidim-forms (0.31.9)
       decidim-core (= 0.31.9)
     decidim-generators (0.31.9)
@@ -182,6 +191,9 @@ GIT
       devise (~> 4.7)
       devise-i18n (~> 1.2)
       devise_invitable (~> 2.0, >= 2.0.9)
+    decidim-templates (0.31.9)
+      decidim-core (= 0.31.9)
+      decidim-forms (= 0.31.9)
     decidim-verifications (0.31.9)
       decidim-core (= 0.31.9)
 
@@ -1094,8 +1106,12 @@ DEPENDENCIES
   data_migrate
   decidim!
   decidim-cdtb (~> 0.6.0)
+  decidim-collaborative_texts!
   decidim-decidim_awesome (~> 0.14.0)
+  decidim-demographics!
   decidim-dev!
+  decidim-elections!
+  decidim-templates!
   decidim-term_customizer!
   deface
   delayed_job (~> 4.1.0)
