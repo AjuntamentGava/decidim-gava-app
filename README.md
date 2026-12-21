@@ -6,6 +6,11 @@ This is the opensource code repository for "decidim-gava", based on [Decidim](ht
 
 - Ruby version: 3.3.4
 - Node version: 18.17.1
+- [libvips](https://www.libvips.org/), used to process images. It must be installed on the servers too:
+
+```bash
+sudo apt install libvips42 libvips-tools
+```
 
 Copy config files:
 
