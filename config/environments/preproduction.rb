@@ -19,11 +19,6 @@ Rails.application.configure do
   # config.forgery_protection_origin_check = true
   # config.action_controller.forgery_protection_origin_check = false
 
-  # Attempt to read encrypted secrets from `config/secrets.yml.enc`.
-  # Requires an encryption key in `ENV["RAILS_MASTER_KEY"]` or
-  # `config/secrets.yml.key`.
-  config.read_encrypted_secrets = true
-
   # Disable serving static files from the `/public` folder by default since
   # Apache or NGINX already handles this.
   config.public_file_server.enabled = true # ENV['RAILS_SERVE_STATIC_FILES'].present?
@@ -66,7 +61,7 @@ Rails.application.configure do
   # Use default logging formatter so that PID and timestamp are not suppressed.
   config.log_formatter = Logger::Formatter.new
 
-  if Rails.application.secrets.sendgrid
+  if ENV["SENDGRID"].present?
     config.action_mailer.default_options = {
       "X-SMTPAPI" => {
         filters: {
@@ -91,14 +86,14 @@ Rails.application.configure do
 
   # Mailing
   config.action_mailer.smtp_settings = {
-    address: Rails.application.secrets.smtp_address,
-    port: Rails.application.secrets.smtp_port,
-    authentication: Rails.application.secrets.smtp_authentication,
-    user_name: Rails.application.secrets.smtp_username,
-    password: Rails.application.secrets.smtp_password,
-    domain: Rails.application.secrets.smtp_domain,
-    enable_starttls_auto: Rails.application.secrets.smtp_starttls_auto,
+    address: ENV.fetch("SMTP_ADDRESS", nil),
+    port: ENV.fetch("SMTP_PORT", "465"),
+    authentication: "plain",
+    user_name: ENV.fetch("SMTP_USERNAME", nil),
+    password: ENV.fetch("SMTP_PASSWORD", nil),
+    domain: ENV.fetch("SMTP_DOMAIN", nil),
+    enable_starttls_auto: false,
     openssl_verify_mode: "none",
-    tls: Rails.application.secrets.tls
+    tls: true
   }
 end
