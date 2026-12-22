@@ -9,7 +9,7 @@ describe CensusRestClient::Response do
   let(:httparty_response) { double }
   let(:inner_httparty_response) { double }
   let(:response_json) { CensusRestClient::StubbedResponseBuilder.build_no_data }
-  let(:census_url) { Rails.application.secrets.census_url }
+  let(:census_url) { ENV.fetch("CENSUS_URL", nil) }
 
   before do
     allow(HTTParty).to(receive(:get).and_return(httparty_response))
