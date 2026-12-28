@@ -49,7 +49,7 @@ module CensusRestClient
     end
 
     def webservice_url
-      Rails.application.secrets.census_url
+      ENV.fetch("CENSUS_URL", nil)
     end
 
     # rubocop:disable Lint/DuplicateBranch

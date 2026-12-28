@@ -9,3 +9,8 @@
 #
 # With proxy mode, the URL is deterministic and permanent for each blob.
 Rails.application.config.active_storage.resolve_model_to_route = :rails_storage_proxy
+
+# Process image variants with libvips. The app has no `config.load_defaults`, so
+# the Rails >= 7.0 default (`:vips`) is not applied and Active Storage would fall
+# back to `:mini_magick`, which requires ImageMagick.
+Rails.application.config.active_storage.variant_processor = :vips
