@@ -396,7 +396,7 @@ GEM
     date_validator (0.12.0)
       activemodel (>= 3)
       activesupport (>= 3)
-    decidim-cdtb (0.6.0)
+    decidim-cdtb (0.6.4)
       decidim (>= 0.29.0)
       rails (>= 6)
       ruby-progressbar
@@ -1099,7 +1099,7 @@ DEPENDENCIES
   dalli
   data_migrate
   decidim!
-  decidim-cdtb (~> 0.6.0)
+  decidim-cdtb (~> 0.6.4)
   decidim-collaborative_texts!
   decidim-decidim_awesome (~> 0.14.0)
   decidim-demographics!
